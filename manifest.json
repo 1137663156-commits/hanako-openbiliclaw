@@ -1,0 +1,68 @@
+{
+  "id": "hanako-openbiliclaw",
+  "name": "Hanako OpenBiliClaw Bridge",
+  "version": "0.2.0",
+  "description": "桥接 OpenBiliClaw（本地跨平台个性化内容推荐 Agent）：花子可调用推荐/画像/探针/对话/反馈工具，插件界面嵌入完整 Web UI，后台监听惊喜推荐并主动推送，支持软停后端。",
+  "trust": "full-access",
+  "minAppVersion": "0.89.0",
+  "manifestVersion": 1,
+  "capabilities": ["network.fetch"],
+  "network": {
+    "allowedHosts": ["127.0.0.1"],
+    "allowLocalhost": true,
+    "methods": ["GET", "POST", "PUT", "DELETE"],
+    "defaultTimeoutMs": 20000,
+    "maxResponseBytes": 4194304
+  },
+  "contributes": {
+    "page": {
+      "title": "OpenBiliClaw",
+      "route": "/page",
+      "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z\"/></svg>"
+    },
+    "configuration": {
+      "properties": {
+        "backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8420",
+          "title": "OpenBiliClaw 后端地址"
+        },
+        "pushEnabled": {
+          "type": "boolean",
+          "default": true,
+          "title": "启用主动推送（花子会主动推荐内容）"
+        },
+        "pushQuietStart": {
+          "type": "string",
+          "default": "",
+          "title": "免打扰开始（HH:mm，留空不启用）"
+        },
+        "pushQuietEnd": {
+          "type": "string",
+          "default": "",
+          "title": "免打扰结束（HH:mm，支持跨天，如 23:00/09:00）"
+        },
+        "pushDailyAt": {
+          "type": "string",
+          "default": "",
+          "title": "每日定时推送（HH:mm，如 20:00，留空不启用；推送攒当日惊喜与探针）"
+        },
+        "notifyMaxPerDay": {
+          "type": "number",
+          "default": 10,
+          "title": "每日最大主动推送条数（防打扰）"
+        },
+        "pushForwardEnabled": {
+          "type": "boolean",
+          "default": false,
+          "title": "转发推送到社交平台（由花子通过 Bridge 发送）"
+        },
+        "pushForwardPlatforms": {
+          "type": "string",
+          "default": "",
+          "title": "转发目标平台（逗号分隔，可选：feishu/wechat/telegram/qq/dingtalk，如 feishu）"
+        }
+      }
+    }
+  }
+}

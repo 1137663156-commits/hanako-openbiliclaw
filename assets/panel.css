@@ -1,0 +1,95 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #6b7280;
+  --accent: #7c5cff;
+  --border: #e5e7eb;
+}
+body[data-hana-theme="dark"] {
+  --bg: #16181d;
+  --fg: #e6e6e6;
+  --muted: #9aa0a6;
+  --accent: #a18cff;
+  --border: #2c2f36;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.tabs { display: flex; gap: 4px; flex: 1; }
+.tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.tab.active { color: var(--fg); background: var(--border); }
+.badge {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--muted);
+}
+.badge.online { background: #dcfce7; color: #166534; }
+.badge.offline { background: #fee2e2; color: #991b1b; }
+main { flex: 1; min-height: 0; }
+.view { display: none; height: 100%; }
+.view.active { display: block; }
+#frame-wrap { height: 100%; }
+#content-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.offline {
+  height: 100%;
+  overflow: auto;
+  padding: 32px 24px;
+  max-width: 640px;
+}
+.offline.hidden { display: none; }
+.offline ol { line-height: 1.9; }
+.offline a { color: var(--accent); }
+.hint { color: var(--muted); font-size: 13px; }
+.btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg);
+  padding: 7px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+#view-settings { overflow: auto; padding: 20px 24px; }
+#settings-form { max-width: 480px; display: flex; flex-direction: column; gap: 14px; }
+#settings-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+#settings-form label.row { flex-direction: row; align-items: center; gap: 8px; }
+#settings-form input[type="text"],
+#settings-form input[type="number"] {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
