@@ -7,6 +7,61 @@
 - **社交平台转发**：惊喜推荐可自动转发到 Bridge 社交平台（飞书/微信/QQ/Telegram/DingTalk），由花子通过 notify 发送，可开关、可设平台
 - **自带保姆**：装插件即注入安装指引技能，任何 Hana Agent 都能引导用户装好后端与浏览器插件
 
+## 它能做什么
+
+装好后，花子（或任意 Hana Agent）获得一套「懂主人的内容雷达」：
+
+### 🎯 个性化推荐
+
+- 从 11 个平台（B站 / 小红书 / 抖音 / YouTube / X / 知乎 / Reddit / Linux.do / Bangumi / V2EX / 微博）拉取个性化推荐，**每条附推荐理由**（为什么推荐给你）
+- 支持换一批、追加更多、按平台筛选
+
+### ✨ 惊喜推荐（主动推送）
+
+- 后端持续发现高分内容，通过 WebSocket 实时推送，不需要你主动问
+- 推送带规则：总开关 / 免打扰时段（支持跨天）/ 每日限额，不会轰炸
+- 可自动转发到社交平台（飞书 / 微信 / QQ / Telegram / DingTalk），让推荐直达你的消息流
+
+### 🧠 灵魂画像与探针
+
+- **兴趣探针**：后端猜测你可能感兴趣的新方向，推送给你确认或拒绝，画像越用越准
+- **避雷探针**：识别你想避开的内容形态（如注水长视频、速食解说），自动过滤
+- **苏格拉底对话**：直接和推荐引擎聊天，聊兴趣、聊内容、调教画像，对话会自动回写画像
+
+### 🔄 反馈闭环
+
+- 对每条推荐可 like / dislike / 评论 / 划走，反馈自动回写画像，推荐越来越懂你
+
+### 📌 本地收藏
+
+- 喜欢 / 稍后看两个列表，纯本地保存，不同步平台账号
+
+### 🖥️ 内嵌 Web UI
+
+- 插件页面直接嵌入 OpenBiliClaw 完整 Web 界面（推荐、来源管理、画像、设置），不离开 Hana 就能操作一切
+
+### 🛠️ 后端管理
+
+- 软停 / 恢复后端调度（暂停发现与评估，省 LLM 额度、省电），不用杀进程
+
+### 📦 自带安装向导
+
+- 插件内置安装指引技能，任何 Hana Agent 都能引导用户完成后端与浏览器插件安装，不用看文档
+
+### 工具速查（22 个 openbili_* 工具）
+
+| 分组 | 工具 | 作用 |
+|---|---|---|
+| 推荐 | `openbili_recommend` / `reshuffle` / `append` | 拉推荐 / 换一批 / 追加更多 |
+| 惊喜 | `openbili_get_delight` / `respond_delight` | 取惊喜推荐 / 回应（看了、喜欢、不喜欢） |
+| 探针 | `openbili_next_probe` / `respond_interest_probe` / `next_avoidance_probe` / `respond_avoidance_probe` | 待确认兴趣探针 / 回应 / 避雷探针 / 回应 |
+| 对话 | `openbili_chat` / `chat_history` | 苏格拉底对话 / 对话历史 |
+| 反馈 | `openbili_submit_feedback` | 提交 like/dislike/评论反馈 |
+| 收藏 | `openbili_list_saved` / `save_local` / `remove_saved` | 本地收藏列表 / 收藏 / 移除 |
+| 画像 | `openbili_get_profile` / `activity_feed` | 灵魂画像 / 最近动态 |
+| 后端 | `openbili_runtime_status` / `platform_availability` / `refresh` / `backend_control` | 运行状态 / 各平台可用量 / 刷新候选 / 软停 |
+| 监听 | `openbili_listener_control` | 推送监听器控制（启动/停止/状态/事件历史） |
+
 ## 安装本插件（Hana 侧）
 
 本插件是 Hana 插件，安装方式与其他插件相同（三选一）：
