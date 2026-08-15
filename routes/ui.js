@@ -78,6 +78,25 @@ export default function registerPluginUiRoutes(app, ctx) {
       return c.json({ ok: false, error: String(err && err.message ? err.message : err) }, 502);
     }
   });
+  // 把 iframe 内的外部链接交给系统默认浏览器打开（iframe 嵌入的 /web/ 经
+  // obc-hana-bridge.js 转发到这里；绕开 Hana WebView 对 window.open 的接管）。
+  app.post("/open-external", async (c) => {
+    const body = await c.req.json().catch(() => null);
+    const url = body && typeof body.url === "string" ? body.url.trim() : "";
+    if (!/^https?:\/\//i.test(url)) return c.json({ ok: false, error: "bad url" }, 400);
+    try {
+      const { execFile } = await import("node:child_process");
+      await new Promise((resolve, reject) => {
+        execFile("rundll32.exe", ["url.dll,FileProtocolHandler", url], { windowsHide: true }, (err) => (err ? reject(err) : resolve()));
+      });
+      return c.json({ ok: true });
+    } catch (err) {
+      if (ctx.log && typeof ctx.log.warn === "function") {
+        ctx.log.warn("openbili open-external failed", String(err && err.message ? err.message : err));
+      }
+      return c.json({ ok: false, error: String(err && err.message ? err.message : err) }, 500);
+    }
+  });
 }
 
 async function renderShell(c, ctx) {

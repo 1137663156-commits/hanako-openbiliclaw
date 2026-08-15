@@ -51,8 +51,9 @@ async function checkBackend() {
       badge.textContent = data.schedulerEnabled === false ? '后端在线 · 已软停' : '后端在线';
       badge.className = 'badge online';
       guide.classList.add('hidden');
-      if (frame.src !== data.backendUrl + '/web/') {
-        frame.src = data.backendUrl + '/web/';
+      const webUrl = data.backendUrl + '/web/?obc-hana=1';
+      if (frame.src !== webUrl) {
+        frame.src = webUrl;
       }
       backendUrl = data.backendUrl;
     } else {
@@ -125,6 +126,28 @@ $('#settings-form').addEventListener('submit', saveSettings);
 $('#pause-btn').addEventListener('click', () => backendAction('pause'));
 $('#resume-btn').addEventListener('click', () => backendAction('resume'));
 $('#retry-btn').addEventListener('click', checkBackend);
+
+// ── 外部链接桥：iframe 内推荐内容点击 → 系统默认浏览器（绕过 WebView 接管）──
+function openExternal(url) {
+  const text = String(url || '').trim();
+  if (!/^https?:\/\//i.test(text)) return;
+  apiFetch('/open-external', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: text })
+  }).catch((err) => {
+    console.warn('open-external failed', err);
+  });
+}
+
+window.addEventListener('message', (ev) => {
+  const frame = document.getElementById('content-frame');
+  if (!frame || ev.source !== frame.contentWindow) return;
+  const d = ev.data;
+  if (d && d.source === 'obc-web' && d.type === 'open-external' && typeof d.url === 'string') {
+    openExternal(d.url);
+  }
+});
 
 checkBackend();
 loadSettings();
