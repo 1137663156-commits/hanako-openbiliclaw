@@ -1,7 +1,7 @@
 {
   "id": "hanako-openbiliclaw",
   "name": "Hanako OpenBiliClaw Bridge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "桥接 OpenBiliClaw（本地跨平台个性化内容推荐 Agent）：花子可调用推荐/画像/探针/对话/反馈工具，插件界面嵌入完整 Web UI，后台监听惊喜推荐并主动推送，支持软停后端。",
   "trust": "full-access",
   "minAppVersion": "0.89.0",
