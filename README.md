@@ -145,6 +145,6 @@ Dev loop 由 Hana 的 `plugin_dev_*` 工具完成（需开启「允许 Agent 插
 
 ## 变更记录
 
-- v0.2.1：内嵌 Web UI 点击推荐改为系统默认浏览器打开（带登录态），不再在 Hana 内置浏览器中打开（后端注入链接桥接 + 插件 /open-external 路由）
+- v0.2.1：内嵌 Web UI 点击推荐改为系统默认浏览器打开（带登录态），不再在 Hana 内置浏览器中打开（后端注入链接桥接 + 插件 /open-external 路由）；修复社交平台转发消息丢失内容链接的问题（后端事件链接字段为 content_url）
 - v0.2.0：新增社交平台转发（pushForwardEnabled / pushForwardPlatforms），惊喜推荐可自动发到飞书等 Bridge 平台
 - v0.1.0：初始版本（22 工具桥 + 推送监听 + 内嵌 web UI 面板 + 安装指引技能）
